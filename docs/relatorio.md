@@ -4,9 +4,9 @@
 
 ## Resumo
 
-- **Data:** a preencher
-- **Objetivo do exercício:** a preencher
-- **Escopo autorizado:** VMs locais isoladas descritas em `laboratorio.md`
+- **Data:** 2026-12-01
+- **Objetivo do exercício:** inventariar serviços e documentar testes controlados de autenticação FTP e SMB em máquinas virtuais isoladas.
+- **Escopo autorizado:** Kali (`192.168.77.10`) e Metasploitable 2 (`192.168.77.20`), conectadas à rede interna `lab_segurança`.
 
 ## Cenário e método
 
@@ -41,14 +41,6 @@ O Medusa foi executado do Kali contra o FTP do Metasploitable 2 (`192.168.77.20`
 
 **Recomendações defensivas:** usar senhas longas e exclusivas, limitar tentativas repetidas, monitorar falhas de autenticação e desativar FTP sem criptografia quando não for necessário.
 
-## Análise defensiva
-- **Risco observado:** o serviço FTP está acessível no alvo de laboratório e aceitou a senha de teste presente na lista didática do Medusa. Isso mostra o risco de senhas fracas; não comprova que uma senha desconhecida seria descoberta.
-- **Sinais para detecção:** várias falhas de autenticação em sequência, tentativas concentradas em uma conta e um login bem-sucedido após falhas. São sinais a monitorar; não foram medidos como parte deste exercício.
-- **Mitigações aplicáveis:** desativar FTP sem criptografia e preferir SFTP/FTPS; usar senhas longas e exclusivas; limitar tentativas; monitorar os registros de autenticação.
-- **Limitações do exercício:** uma rede isolada, um alvo vulnerável, uma conta fictícia e uma lista pequena que continha intencionalmente a senha usada. Os resultados não representam uma avaliação de sistemas reais.
-
-## Conclusão e próximos passos
-
 ### Teste controlado de autenticação SMB
 
 O Medusa foi executado do Kali contra o SMB do Metasploitable 2 (`192.168.77.20`), usando apenas as contas fictícias `ftp-lab` e `smb-lab2`.
@@ -56,3 +48,18 @@ O Medusa foi executado do Kali contra o SMB do Metasploitable 2 (`192.168.77.20`
 Foram testadas duas senhas candidatas em cada conta, com uma tentativa por vez. O Medusa encontrou credenciais válidas para as duas contas. A senha não é registrada neste relatório.
 
 **Limite do teste:** como foram usadas duas senhas candidatas, este resultado é de um teste com lista pequena contra duas contas, não de um teste de senha única por vários usuários. Nenhuma conta de sistema enumerada foi usada como alvo.
+
+## Análise defensiva
+
+- **Risco observado:** o serviço FTP está acessível no alvo de laboratório e aceitou a senha de teste presente na lista didática do Medusa. Isso mostra o risco de senhas fracas; não comprova que uma senha desconhecida seria descoberta.
+
+- **Sinais para detecção:** várias falhas de autenticação em sequência, tentativas concentradas em uma conta e um login bem-sucedido após falhas. São sinais a monitorar; não foram medidos como parte deste exercício.
+
+- **Mitigações aplicáveis:** desativar FTP sem criptografia e preferir SFTP/FTPS; usar senhas longas e exclusivas; limitar tentativas; monitorar os registros de autenticação.
+
+- **Limitações do exercício:** uma rede isolada, um alvo vulnerável, uma conta fictícia e uma lista pequena que continha intencionalmente a senha usada. Os resultados não representam uma avaliação de sistemas reais.
+
+## Conclusão e próximos passos
+O laboratório confirmou a comunicação isolada entre as VMs, identificou serviços FTP, HTTP e SMB expostos e mostrou que a enumeração SMB anônima revelou nomes de contas e compartilhamentos. Os testes do Medusa usaram contas fictícias e listas pequenas preparadas para o exercício. As credenciais válidas estavam intencionalmente nas listas; portanto, os resultados demonstram validação de candidatos, não a descoberta de senhas desconhecidas.
+
+Observações e evidências, aprendi a registrar o escopo, validar a conectividade, interpretar resultados do Nmap e documentar limites e recomendações. Em uma próxima etapa, posso testar medidas defensivas e comparar os resultados antes e depois.
