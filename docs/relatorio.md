@@ -42,11 +42,10 @@ O Medusa foi executado do Kali contra o FTP do Metasploitable 2 (`192.168.77.20`
 **Recomendações defensivas:** usar senhas longas e exclusivas, limitar tentativas repetidas, monitorar falhas de autenticação e desativar FTP sem criptografia quando não for necessário.
 
 ## Análise defensiva
-
-- **Risco observado:** a preencher
-- **Sinais que podem ajudar na detecção:** a preencher
-- **Mitigações aplicáveis:** a preencher
-- **Limitações do exercício:** a preencher
+- **Risco observado:** o serviço FTP está acessível no alvo de laboratório e aceitou a senha de teste presente na lista didática do Medusa. Isso mostra o risco de senhas fracas; não comprova que uma senha desconhecida seria descoberta.
+- **Sinais para detecção:** várias falhas de autenticação em sequência, tentativas concentradas em uma conta e um login bem-sucedido após falhas. São sinais a monitorar; não foram medidos como parte deste exercício.
+- **Mitigações aplicáveis:** desativar FTP sem criptografia e preferir SFTP/FTPS; usar senhas longas e exclusivas; limitar tentativas; monitorar os registros de autenticação.
+- **Limitações do exercício:** uma rede isolada, um alvo vulnerável, uma conta fictícia e uma lista pequena que continha intencionalmente a senha usada. Os resultados não representam uma avaliação de sistemas reais.
 
 ## Conclusão e próximos passos
 
