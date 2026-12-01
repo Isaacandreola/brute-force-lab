@@ -41,6 +41,14 @@ O Medusa foi executado do Kali contra o FTP do Metasploitable 2 (`192.168.77.20`
 
 **Recomendações defensivas:** usar senhas longas e exclusivas, limitar tentativas repetidas, monitorar falhas de autenticação e desativar FTP sem criptografia quando não for necessário.
 
+### Enumeração SMB anônima
+
+Do Kali, `smbclient -L //192.168.77.20 -N` listou os compartilhamentos `print$`, `tmp`, `opt`, `IPC$` e `ADMIN$` sem autenticação. O grupo de trabalho informado foi `WORKGROUP`.
+
+Em seguida, `enum4linux -U 192.168.77.20` retornou vários nomes de contas sem autenticação, incluindo contas de sistema. Por segurança, os nomes individuais não são reproduzidos neste relatório e nenhuma dessas contas foi usada no teste de autenticação.
+
+**Observação:** a listagem confirma exposição de informações no laboratório; não comprova que todos os compartilhamentos permitem acesso a arquivos.
+
 ### Teste controlado de autenticação SMB
 
 O Medusa foi executado do Kali contra o SMB do Metasploitable 2 (`192.168.77.20`), usando apenas as contas fictícias `ftp-lab` e `smb-lab2`.
