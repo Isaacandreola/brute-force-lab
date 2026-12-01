@@ -49,4 +49,10 @@ O Medusa foi executado do Kali contra o FTP do Metasploitable 2 (`192.168.77.20`
 
 ## Conclusão e próximos passos
 
-A preencher com o que você aprendeu, o que conseguiu validar e o que faria diferente em uma avaliação autorizada.
+### Teste controlado de autenticação SMB
+
+O Medusa foi executado do Kali contra o SMB do Metasploitable 2 (`192.168.77.20`), usando apenas as contas fictícias `ftp-lab` e `smb-lab2`.
+
+Foram testadas duas senhas candidatas em cada conta, com uma tentativa por vez. O Medusa encontrou credenciais válidas para as duas contas. A senha não é registrada neste relatório.
+
+**Limite do teste:** como foram usadas duas senhas candidatas, este resultado é de um teste com lista pequena contra duas contas, não de um teste de senha única por vários usuários. Nenhuma conta de sistema enumerada foi usada como alvo.
