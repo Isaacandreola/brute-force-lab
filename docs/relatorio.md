@@ -31,6 +31,16 @@ O alvo estava acessível. O Nmap identificou:
 
 A identificação de versão é resultado da detecção do Nmap; registre-a como observação do laboratório, sem presumir que ela, sozinha, comprova explorabilidade.
 
+### Teste controlado de autenticação FTP
+
+O Medusa foi executado do Kali contra o FTP do Metasploitable 2 (`192.168.77.20`), usando exclusivamente a conta fictícia `ftp-lab` e uma lista pequena criada para o laboratório.
+
+**Resultado:** o Medusa encontrou uma combinação válida. A senha de teste havia sido incluída intencionalmente na lista. A senha não é registrada neste relatório nem compartilhada como evidência.
+
+**Limites:** teste realizado somente na VM vulnerável e isolada, com uma conta e uma tentativa por vez. O resultado demonstra a validação de candidatos fornecidos pela lista; não demonstra a descoberta de uma senha desconhecida.
+
+**Recomendações defensivas:** usar senhas longas e exclusivas, limitar tentativas repetidas, monitorar falhas de autenticação e desativar FTP sem criptografia quando não for necessário.
+
 ## Análise defensiva
 
 - **Risco observado:** a preencher
