@@ -9,7 +9,7 @@ Documentar, em um ambiente controlado, como tentativas repetidas de autenticaç�
 
 ## Status
 
-🟡 Em andamento — ambiente preparado; resultados serão adicionados após cada etapa ser executada e conferida.
+✅ Testes FTP e SMB executados em laboratório isolado; documentação em revisão antes da publicação.
 
 ## Escopo do laboratório
 
@@ -35,10 +35,14 @@ Documentar, em um ambiente controlado, como tentativas repetidas de autenticaç�
 - [`docs/relatorio.md`](docs/relatorio.md): caderno de execução e resultados.
 - [`evidencias/`](evidencias/): capturas sanitizadas e outros registros relevantes.
 
-## Resultados
+## Resultados observados
 
-A preencher depois da execução do laboratório. Nenhum resultado deve ser inventado: registre apenas o que você observou e consiga reproduzir.
+- Nmap identificou FTP, HTTP e SMB acessíveis no Metasploitable 2.
+- Uma sessão SMB anônima listou compartilhamentos e revelou nomes de contas.
+- Testes controlados do Medusa validaram candidatos de uma lista pequena nas contas fictícias do laboratório.
+- Os resultados e as limitações estão detalhados em [`docs/relatorio.md`](docs/relatorio.md).
 
+As listas de senhas usadas no Kali ficaram fora do repositório. Nenhuma credencial é publicada.
 ## Créditos
 
 Projeto autoral de estudo realizado como parte do bootcamp DIO + Santander. Consulte a documentação oficial das ferramentas antes de usá-las.
