@@ -14,11 +14,22 @@ Descreva o serviço de laboratório escolhido, a conta fictícia de teste, as fe
 
 ## Observações e evidências
 
-| Etapa | O que foi observado | Evidência |
+### Inventário inicial de serviços
+
+Do Kali (`192.168.77.10`), consultei o Metasploitable 2 (`192.168.77.20`) com:
+
+`nmap -sV -p 21,80,139,445 -oN nmap-inventario.txt 192.168.77.20`
+
+O alvo estava acessível. O Nmap identificou:
+
+| Porta | Estado | Serviço/versão identificada |
 |---|---|---|
-| Configuração do laboratório | A preencher | A preencher |
-| Teste controlado | A preencher | A preencher |
-| Verificação de mitigação | A preencher | A preencher |
+| 21/tcp | aberta | FTP — vsftpd 2.3.4 |
+| 80/tcp | aberta | HTTP — Apache httpd 2.2.8 (Ubuntu), DAV/2 |
+| 139/tcp | aberta | netbios-ssn — Samba smbd 3.X–4.X |
+| 445/tcp | aberta | netbios-ssn — Samba smbd 3.X–4.X |
+
+A identificação de versão é resultado da detecção do Nmap; registre-a como observação do laboratório, sem presumir que ela, sozinha, comprova explorabilidade.
 
 ## Análise defensiva
 
