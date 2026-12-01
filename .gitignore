@@ -1,0 +1,14 @@
+# Sistemas e arquivos locais
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Segredos e arquivos de ambiente
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Capturas/evidências devem ser escolhidas e sanitizadas antes do commit
+# (não ignore evidencias/ por padrão para permitir anexar material revisado)
